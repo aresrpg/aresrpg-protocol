@@ -9,7 +9,7 @@ export interface TypedEmitter<T extends EventMap> {
 
   once<K extends EventName<T>>(
     eventName: K,
-    listener: EventListener<T[K]>,
+    listener: EventListener<T[K]>
   ): this
   once(eventName: string | symbol, listener: (arg: any) => void): this
 
@@ -18,7 +18,7 @@ export interface TypedEmitter<T extends EventMap> {
 
   removeListener<K extends EventName<T>>(
     eventName: K,
-    listener: EventListener<T[K]>,
+    listener: EventListener<T[K]>
   ): this
   removeListener(eventName: string | symbol, listener: (arg: any) => void): this
 
@@ -137,5 +137,5 @@ export type Packet = {
 
 export type send = <T extends keyof Packets>(
   type: T,
-  payload: Packets[T],
+  payload: Packets[T]
 ) => void

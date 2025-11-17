@@ -11,7 +11,7 @@ export function create_client({ socket_write, socket_end }) {
     signal: controller.signal,
   })
 
-  let end_handler = _ => {}
+  let end_handler = (_) => {}
 
   return {
     controller,
@@ -22,7 +22,7 @@ export function create_client({ socket_write, socket_end }) {
       try {
         const buffer = toBinary(
           Packets.PacketSchema,
-          fromJson(Packets.PacketSchema, { [type]: data }),
+          fromJson(Packets.PacketSchema, { [type]: data })
         )
         socket_write(buffer)
       } catch (error) {
@@ -34,9 +34,9 @@ export function create_client({ socket_write, socket_end }) {
     end(message) {
       socket_end(message)
     },
-    on_end: handler => (end_handler = handler),
+    on_end: (handler) => (end_handler = handler),
     /** @type {(message: string) => void} */
-    notify_end: message => {
+    notify_end: (message) => {
       end_handler(message)
       controller.abort()
     },
@@ -49,7 +49,7 @@ export function create_client({ socket_write, socket_end }) {
           {
             useProtoFieldName: true,
             alwaysEmitImplicit: true,
-          },
+          }
         )
         const [[type, value]] = Object.entries(raw_packet)
 
